@@ -6,20 +6,20 @@ param location string = 'australiaeast'
 // MANAGEMENT GROUP DEPLOYMENTS (TENANT SCOPE)
 // ---------------------------------------------------------
 
-module mg './management/mg.bicep' = {
+module mg 'br:github.com/TL-Consulting-Lab/azure-module-bicep/management/mg.bicep:master' = {
   name: 'mgDeployment'
   scope: tenant()   // Mg creation must run at tenant
 }
 
 // If mg-role-assignments.bicep assigns roles at MG level,
 // it must also run at tenant scope
-module mgRoles './management/mg-role-assignments.bicep' = {
+module mgRoles 'br:github.com/TL-Consulting-Lab/azure-module-bicep/management/mg-role-assignments.bicep:master' = {
   name: 'mgRolesModule'
   scope: tenant()
 }
 
 // Policy baseline typically applies at subscription level
-module policyBaseline './management/policy-baseline.bicep' = {
+module policyBaseline 'br:github.com/TL-Consulting-Lab/azure-module-bicep/management/policy-baseline.bicep:master' = {
   name: 'policyBaselineModule'
   scope: subscription()   // Subscription-level policies
   params: {
@@ -27,7 +27,7 @@ module policyBaseline './management/policy-baseline.bicep' = {
   }
 }
 
-module policyNonProd './management/policy-nonprod.bicep' = {
+module policyNonProd 'br:github.com/TL-Consulting-Lab/azure-module-bicep/management/policy-nonprod.bicep:master' = {
   name: 'policyNonProdDeployment'
   scope: subscription()   // Subscription-level policies
   params: {
@@ -39,52 +39,52 @@ module policyNonProd './management/policy-nonprod.bicep' = {
 // POLICY DEFINITIONS (SUBSCRIPTION OR TENANT SCOPE)
 // ---------------------------------------------------------
 
-module allowedRegions './policyDefinitions/allowed-regions.bicep' = {
+module allowedRegions 'br:github.com/TL-Consulting-Lab/azure-module-bicep/policyDefinitions/allowed-regions.bicep:master' = {
   name: 'allowedRegionsPolicy'
   scope: subscription()
 }
 
-module denyAnonymousStorage './policyDefinitions/deny-anonymous-storage.bicep' = {
+module denyAnonymousStorage 'br:github.com/TL-Consulting-Lab/azure-module-bicep/policyDefinitions/deny-anonymous-storage.bicep:master' = {
   name: 'denyAnonymousStoragePolicy'
   scope: subscription()
 }
 
-module denyPublicNetworkAccess './policyDefinitions/deny-public-network-access.bicep' = {
+module denyPublicNetworkAccess 'br:github.com/TL-Consulting-Lab/azure-module-bicep/policyDefinitions/deny-public-network-access.bicep:master' = {
   name: 'denyPublicNetworkAccessPolicy'
   scope: subscription()
 }
 
-module enforceDiagnostics './policyDefinitions/enforce-diagnostics-settings.bicep' = {
+module enforceDiagnostics 'br:github.com/TL-Consulting-Lab/azure-module-bicep/policyDefinitions/enforce-diagnostics-settings.bicep:master' = {
   name: 'enforceDiagnosticsPolicy'
   scope: subscription()
 }
 
-module enforceHttps './policyDefinitions/enforce-https-tls.bicep' = {
+module enforceHttps 'br:github.com/TL-Consulting-Lab/azure-module-bicep/policyDefinitions/enforce-https-tls.bicep:master' = {
   name: 'enforceHttpsPolicy'
   scope: subscription()
 }
 
-module requireDiagLogs './policyDefinitions/require-diagnostic-logs.bicep' = {
+module requireDiagLogs 'br:github.com/TL-Consulting-Lab/azure-module-bicep/policyDefinitions/require-diagnostic-logs.bicep:master' = {
   name: 'requireDiagLogsPolicy'
   scope: subscription()
 }
 
-module requireManagedIdentities './policyDefinitions/require-managed-identities.bicep' = {
+module requireManagedIdentities 'br:github.com/TL-Consulting-Lab/azure-module-bicep/policyDefinitions/require-managed-identities.bicep:master' = {
   name: 'requireManagedIdentitiesPolicy'
   scope: subscription()
 }
 
-module requirePrivateEndpoints './policyDefinitions/require-private-endpoints.bicep' = {
+module requirePrivateEndpoints 'br:github.com/TL-Consulting-Lab/azure-module-bicep/policyDefinitions/require-private-endpoints.bicep:master' = {
   name: 'requirePrivateEndpointsPolicy'
   scope: subscription()
 }
 
-module requireVnetIntegration './policyDefinitions/require-vnet-integration.bicep' = {
+module requireVnetIntegration 'br:github.com/TL-Consulting-Lab/azure-module-bicep/policyDefinitions/require-vnet-integration.bicep:master' = {
   name: 'requireVnetIntegrationPolicy'
   scope: subscription()
 }
 
-module requiredTags './policyDefinitions/required-tags.bicep' = {
+module requiredTags 'br:github.com/TL-Consulting-Lab/azure-module-bicep/policyDefinitions/required-tags.bicep:master' = {
   name: 'requiredTagsPolicy'
   scope: subscription()
 }
@@ -93,7 +93,7 @@ module requiredTags './policyDefinitions/required-tags.bicep' = {
 // POLICY ASSIGNMENTS (SUBSCRIPTION SCOPE)
 // ---------------------------------------------------------
 
-module policyBaseline './management/policy-baseline.bicep' = {
+module policyBaseline 'br:github.com/TL-Consulting-Lab/azure-module-bicep/management/policy-baseline.bicep:master' = {
   name: 'policyBaselineModule'
   scope: subscription()
   params: {
@@ -101,7 +101,7 @@ module policyBaseline './management/policy-baseline.bicep' = {
   }
 }
 
-module policyNonProd './management/policy-nonprod.bicep' = {
+module policyNonProd 'br:github.com/TL-Consulting-Lab/azure-module-bicep/management/policy-nonprod.bicep:master' = {
   name: 'policyNonProdDeployment'
   scope: subscription()
   params: {
@@ -113,7 +113,7 @@ module policyNonProd './management/policy-nonprod.bicep' = {
 // NON-PROD RESOURCE GROUPS (SUBSCRIPTION SCOPE)
 // ---------------------------------------------------------
 
-module nonProdApp './subscriptions/nonprod/rg-app.bicep' = {
+module nonProdApp 'br:github.com/TL-Consulting-Lab/azure-module-bicep/subscriptions/nonprod/rg-app.bicep:master' = {
   name: 'nonProdAppRG'
   scope: subscription()   // Deploy RG in current subscription
   params: {
@@ -121,7 +121,7 @@ module nonProdApp './subscriptions/nonprod/rg-app.bicep' = {
   }
 }
 
-module nonProdInfra './subscriptions/nonprod/rg-infra.bicep' = {
+module nonProdInfra 'br:github.com/TL-Consulting-Lab/azure-module-bicep/subscriptions/nonprod/rg-infra.bicep:master' = {
   name: 'nonProdInfraRG'
   scope: subscription()
   params: {
@@ -129,7 +129,7 @@ module nonProdInfra './subscriptions/nonprod/rg-infra.bicep' = {
   }
 }
 
-module nonProdInfra './subscriptions/nonprod/rg-monitor.bicep' = {
+module nonProdInfra 'br:github.com/TL-Consulting-Lab/azure-module-bicep/subscriptions/nonprod/rg-monitor.bicep:master' = {
   name: 'nonProdMonitorRG'
   scope: subscription()
   params: {
@@ -137,7 +137,7 @@ module nonProdInfra './subscriptions/nonprod/rg-monitor.bicep' = {
   }
 }
 
-module nonProdInfra './subscriptions/nonprod/rg-network.bicep' = {
+module nonProdInfra 'br:github.com/TL-Consulting-Lab/azure-module-bicep/subscriptions/nonprod/rg-network.bicep:master' = {
   name: 'nonProdNetworkRG'
   scope: subscription()
   params: {
@@ -146,7 +146,7 @@ module nonProdInfra './subscriptions/nonprod/rg-network.bicep' = {
 }
 
 
-module subRoles './subscriptions/nonprod/sub-role-assignments.bicep' = {
+module subRoles 'br:github.com/TL-Consulting-Lab/azure-module-bicep/subscriptions/nonprod/sub-role-assignments.bicep:master' = {
   name: 'subRoleAssignments'
   scope: subscription()
   params: {
@@ -161,7 +161,7 @@ module subRoles './subscriptions/nonprod/sub-role-assignments.bicep' = {
 // PROD RESOURCE GROUPS (UNCOMMENT IF NEEDED)
 // ---------------------------------------------------------
 
-// module prodApp './subscriptions/prod/rg-app.bicep' = {
+// module prodApp 'br:github.com/TL-Consulting-Lab/azure-module-bicep/subscriptions/prod/rg-app.bicep:master' = {
 //   name: 'prodAppRG'
 //   scope: subscription()
 //   params: {
@@ -169,7 +169,7 @@ module subRoles './subscriptions/nonprod/sub-role-assignments.bicep' = {
 //   }
 // }
 
-// module prodInfra './subscriptions/prod/rg-infra.bicep' = {
+// module prodInfra 'br:github.com/TL-Consulting-Lab/azure-module-bicep/subscriptions/prod/rg-infra.bicep:master' = {
 //   name: 'prodInfraRG'
 //   scope: subscription()
 //   params: {

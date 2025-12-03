@@ -8,7 +8,7 @@ resource rgMonitor 'Microsoft.Resources/resourceGroups@2021-04-01' = {
   location: location
 }
 
-module monitoring '../../modules/monitoring.bicep' = {
+module monitoring 'br:github.com/TL-Consulting-Lab/azure-module-bicep/resources/monitoring.bicep:master' = {
   name: 'monitoringModule'
   scope: resourceGroup(rgMonitor.name)
   params: {

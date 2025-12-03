@@ -7,7 +7,7 @@ resource rgApp 'Microsoft.Resources/resourceGroups@2021-04-01' = {
   location: location
 }
 
-module functionApp '../../modules/functionapp.bicep' = {
+module functionApp 'br:github.com/TL-Consulting-Lab/azure-module-bicep/resources/functionapp.bicep:master' = {
   name: 'functionAppModule'
   scope: resourceGroup(rgApp.name)
   params: {
@@ -17,7 +17,7 @@ module functionApp '../../modules/functionapp.bicep' = {
   }
 }
 
-module logicApp '../../modules/logicapp.bicep' = {
+module logicApp 'br:github.com/TL-Consulting-Lab/azure-module-bicep/resources/logicapp.bicep:master' = {
   name: 'logicAppModule'
   scope: resourceGroup(rgApp.name)
   params: {
