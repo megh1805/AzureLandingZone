@@ -17,6 +17,22 @@ steps:
 
 - task: AzureCLI@2
   inputs:
+    azureSubscription: devops-serviceconn  # Azure RM service connection
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    inlineScript: |
+      GROUP_NAME="My-DevOps-Group"
+      GROUP_DESCRIPTION="Group for DevOps pipeline deployments"
+      GROUP_MAIL_NICKNAME="devopsgroup"
+
+      echo "Creating Azure AD group..."
+      az ad group create \
+        --display-name "$GROUP_NAME" \
+        --mail-nickname "$GROUP_MAIL_NICKNAME" \
+        --description "$GROUP_DESCRIPTION"
+
+- task: AzureCLI@2
+  inputs:
     azureSubscription: devops-serviceconn  # Replace with your service connection name
     scriptType: 'bash'
     scriptLocation: 'inlineScript'
@@ -32,3 +48,4 @@ steps:
 
       echo "Deploying resources..."
       az deployment sub create         --location australiaeast         --template-file main.bicep         --parameters location=australiaeast
+
