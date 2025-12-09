@@ -1,0 +1,34 @@
+trigger:
+- master
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+resources:
+  repositories:
+    - repository: modulesRepo
+      type: github
+      name: TL-Consulting-Lab/azure-module-bicep  # Replace with your Azure DevOps project and repo name
+      ndpoint: github.com_megh1805   # Your service connection name
+
+steps:
+- checkout: self  # Main repo containing main.bicep
+- checkout: modulesRepo  # Modules repo containing reusable bicep modules
+
+- task: AzureCLI@2
+  inputs:
+    azureSubscription: devops-serviceconn  # Replace with your service connection name
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    inlineScript: |
+      echo "Installing Bicep CLI..."
+      az bicep install
+
+      echo "Validating Bicep template..."
+      az bicep build --file main.bicep
+
+      echo "Running What-If analysis..."
+      az deployment sub what-if         --location australiaeast         --template-file main.bicep         --parameters location=australiaeast
+
+      echo "Deploying resources..."
+      az deployment sub create         --location australiaeast         --template-file main.bicep         --parameters location=australiaeast

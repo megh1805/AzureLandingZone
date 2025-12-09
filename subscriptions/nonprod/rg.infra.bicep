@@ -12,7 +12,7 @@ resource rgInfra 'Microsoft.Resources/resourceGroups@2021-04-01' = {
   location: location
 }
 
-module storage 'br:github.com/TL-Consulting-Lab/azure-module-bicep/resources/storage.bicep:master' = {
+module storage '../azure-module-bicep/resources/storage.bicep:master' = {
   name: 'storageModule'
   scope: resourceGroup(rgInfra.name) // ✅ FIX
   params: {
@@ -22,7 +22,7 @@ module storage 'br:github.com/TL-Consulting-Lab/azure-module-bicep/resources/sto
   }
 }
 
-module keyVaultModule 'br:github.com/TL-Consulting-Lab/azure-module-bicep/resources/keyvault.bicep:master' = {
+module keyVaultModule '../azure-module-bicep/resources/keyvault.bicep:master' = {
   name: 'keyVaultModule'
   scope: resourceGroup(rgInfra.name) // ✅ FIX
   params: {
